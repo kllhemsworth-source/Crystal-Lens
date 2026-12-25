@@ -4,6 +4,12 @@ Research preview · Qwen3.5-0.8B NF4 · December 2026
 
 Crystal Lens investigates how to change a model's internal representations without full retraining, how those changes propagate, and whether the model actually uses them during generation. It distinguishes representation, causal influence and behavioral generalization.
 
+## Community Model Editor v0.1
+
+A separate, local-only prototype for basic manual additive weight editing and explicit low-rank patches, before/after generation, full-vocabulary next-token KL and exact selected-matrix rollback. The included tiny model is a deterministic teaching example; the optional local Hugging Face integration is not yet independently validated. No quantized model editing, automatic optimization, model weights or private algorithms are included.
+
+See [Community Editor installation and instructions](community-editor/README.md) and [validation](community-editor/VALIDATION.md).
+
 ## Quick start
 
 Open `index.html` in a browser. No server, account, model download or dependencies are required for the results explorer. For a local HTTP server:

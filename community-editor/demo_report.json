@@ -1,0 +1,60 @@
+{
+  "model": "Crystal Tiny \u00b7 bigram demo",
+  "backend": "demo",
+  "patch": {
+    "name": "transition.weight",
+    "count": 1,
+    "before_hash": "39ef4bef7c85c6a9d7127deec35e5308079ba386665e76f7b48e94298cb7cf78",
+    "after_hash": "b81ef4c4ae027fee87639024a13776e368fc80e37bc5278eb7fb9425759f6c73",
+    "spec": {
+      "method": "manual",
+      "entries": [
+        [
+          8,
+          2,
+          8
+        ]
+      ]
+    }
+  },
+  "kl_definition": "KL(base || edited), full vocabulary, last position of identical prompt, nats",
+  "mean_kl": 0.6931803278244691,
+  "top1_preserved": 2,
+  "prompts": 3,
+  "max_new_tokens": 8,
+  "results": [
+    {
+      "prompt": "Zaren",
+      "before": "mystery .",
+      "after": "snake .",
+      "before_top1": "mystery",
+      "after_top1": "snake",
+      "kl": 2.0795409834734073,
+      "same_top1": false
+    },
+    {
+      "prompt": "Velmox",
+      "before": "mystery .",
+      "after": "mystery .",
+      "before_top1": "mystery",
+      "after_top1": "mystery",
+      "kl": 0.0,
+      "same_top1": true
+    },
+    {
+      "prompt": "Cobra",
+      "before": "snake .",
+      "after": "snake .",
+      "before_top1": "snake",
+      "after_top1": "snake",
+      "kl": 0.0,
+      "same_top1": true
+    }
+  ],
+  "rollback": {
+    "matrix": "transition.weight",
+    "exact": true,
+    "expected": "39ef4bef7c85c6a9d7127deec35e5308079ba386665e76f7b48e94298cb7cf78",
+    "actual": "39ef4bef7c85c6a9d7127deec35e5308079ba386665e76f7b48e94298cb7cf78"
+  }
+}
