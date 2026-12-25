@@ -1,0 +1,64 @@
+{
+  "archives": [
+    {
+      "filename": "Crystal_Lens_v0.36_handoff.zip",
+      "sha256": "850b566b3b9f0a7a1c06829875de8fc454ff41570e9b5e065774dd0b8d1cb099",
+      "bytes": 53096
+    },
+    {
+      "filename": "Crystal_Lens_v0.37_handoff.zip",
+      "sha256": "61811424339ec470172144af396295ff919606df5abcf9734d929825e86a7b72",
+      "bytes": 111816
+    }
+  ],
+  "files": [
+    {
+      "path": "experiments/v0.36/README.md",
+      "source_archive": "Crystal_Lens_v0.36_handoff.zip",
+      "source_sha256": "9b0a46f61ccadc9bcdea9438cc5073f0f2d6e553d78cec83e6e3fc5ab67f20d1",
+      "published_sha256": "96e1e9ae371444125563f5c0789036c3101477f55e4a09733e98267f960b5ecf",
+      "bytes": 2070,
+      "redaction": "private notebook URL omitted"
+    },
+    {
+      "path": "experiments/v0.36/Crystal_Lens_v0.36.py",
+      "source_archive": "Crystal_Lens_v0.36_handoff.zip",
+      "source_sha256": "563217e83c3ad23be17e5c92e347c644e544e8341a0b0be78fd48cddc4222afe",
+      "published_sha256": "2ee9b82d5adc289d876eb88562df64c7022442029c8afe9fd6ed3033a6170c45",
+      "bytes": 19647,
+      "redaction": "private notebook URL omitted"
+    },
+    {
+      "path": "reports/crystal_semantic36.json",
+      "source_archive": "Crystal_Lens_v0.36_handoff.zip",
+      "source_sha256": "d99fb400818777d6f7d001dc4f83439ff05d9a29accb4a38dd6d43336c33a9c4",
+      "published_sha256": "d99fb400818777d6f7d001dc4f83439ff05d9a29accb4a38dd6d43336c33a9c4",
+      "bytes": 238317,
+      "redaction": null
+    },
+    {
+      "path": "experiments/v0.37/Crystal_Lens_v0.37.py",
+      "source_archive": "Crystal_Lens_v0.37_handoff.zip",
+      "source_sha256": "d9b9cf68a11c0a4305fcfd00e976d9cb1217b653528d149c4e34744cab593bc3",
+      "published_sha256": "d9b9cf68a11c0a4305fcfd00e976d9cb1217b653528d149c4e34744cab593bc3",
+      "bytes": 11632,
+      "redaction": null
+    },
+    {
+      "path": "experiments/v0.37/README_v0.37.md",
+      "source_archive": "Crystal_Lens_v0.37_handoff.zip",
+      "source_sha256": "2b75363bc51354eb30899bd2a1d6136c0d3dd6d90fdcfce250774c8c817ff3c0",
+      "published_sha256": "2b75363bc51354eb30899bd2a1d6136c0d3dd6d90fdcfce250774c8c817ff3c0",
+      "bytes": 1356,
+      "redaction": null
+    },
+    {
+      "path": "reports/crystal_semantic37.json",
+      "source_archive": "Crystal_Lens_v0.37_handoff.zip",
+      "source_sha256": "519533b6f04c4d7704f269a1a308dc59cf23de03c4e1d824b9b8c894e23af4a3",
+      "published_sha256": "519533b6f04c4d7704f269a1a308dc59cf23de03c4e1d824b9b8c894e23af4a3",
+      "bytes": 592512,
+      "redaction": null
+    }
+  ]
+}

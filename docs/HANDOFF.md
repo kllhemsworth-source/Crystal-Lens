@@ -1,31 +1,22 @@
 # AI contributor handoff
 
-## Start here
+## Recovered sources
 
-This snapshot contains the results explorer and historical summaries, not the recovered original model-editing implementation. Do not silently reconstruct a different optimizer and label it an existing Crystal Lens implementation.
+Original v0.36/v0.37 scripts, readmes and complete JSON reports are now included. See [archive manifest](../reports/archive-manifest.json) for hashes and provenance. The private historical notebook URL was removed from the v0.36 script/readme only. Both reports record `status: complete` and `rollback_exact: true`; verify the fingerprint definition and re-run before making stronger claims. v0.20/v0.38 remain historical summaries. Original `.pt` activation tensors, older optimizer and completed v0.38 scan are not included.
 
-Prior source inventory observed in the Kaggle notebook file tree:
-- Crystal_Lens_v0.36.py
-- Crystal_Lens_v0.36_handoff.zip
-- Crystal_Lens_v0.37.py
-- Crystal_Lens_v0.37_handoff.zip
-- README.md, README_v0.37.md
-- crystal_semantic36.json, crystal_semantic37.json
-- crystal_semantic36_decode.pt, crystal_semantic36_prefill.pt
+## Reproduction
 
-The browser download failed; original bytes are not in this snapshot. The v0.38 scan was interrupted from the assistant's perspective. Recover actual archives first, inspect for secrets and third-party assets, preserve hashes and original provenance, and separate raw results from interpreted results. Do not publish checkpoint weights or activation dumps by default.
-
-Read PROTOCOL.md, then compare original scripts with the historical metrics in reports/historical.json. Re-run unchanged original experiments before modifying them. Test the discrete NF4 optimizer on GPU; its current verified status is not established here.
+Read [v0.36 instructions](../experiments/v0.36/README.md), then [v0.37 instructions](../experiments/v0.37/README_v0.37.md). These are original Kaggle/IPython scripts, not standalone CLI tools. v0.37 reuses model/tokenizer globals initialized by v0.36. Do not silently reconstruct a substitute optimizer or relabel causal activation replay as a persistent weight edit. Start with the exact pinned revision, NF4 double quantization and FP16 compute. Read [PROTOCOL.md](PROTOCOL.md), freeze held-out criteria and compare to matched controls. Score open generation separately from lexical mentions and forced-prefix log odds.
 
 ## Roadmap
 
-- P0: Recover source and manifests; validate environment and exact restoration.
+- P0: Reproduce original scripts; lock environment; verify exact restoration and recover earlier optimizer source.
 - P1: Complete component scan and independent held-out tests with controls.
-- P2: Build sparse channel/head interventions and test generalization; avoid tuning to the held-out set.
-- P3: Reversible weight-space NF4 editor plus quantization-aware optimizer, then compare to baselines.
-- P4: Local inference/editing interface with safe rollback and versioned patch ledger.
-- P5: Reproducible release with source license selected by owner.
+- P2: Build sparse channel/head interventions and test generalization; avoid tuning to held-out set.
+- P3: Reversible weight-space NF4 editor plus quantization-aware optimizer.
+- P4: Local inference/editing interface with rollback and versioned patch ledger.
+- P5: Independently reproducible research release under Apache-2.0.
 
-## Dashboard data format
+## Dashboard
 
-The historical report is embedded in index.html to support opening locally without a server. The import format is documented by reports/historical.json. Imported arbitrary JSON is viewable as raw data; dashboards require valid schemaVersion=1. Data stays in the browser, no external transmission.
+`reports/historical.json` is embedded in `index.html` for offline browsing. Original raw archives have a different schema and can be viewed in the JSON inspector. Imported data remains local.

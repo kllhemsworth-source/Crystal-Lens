@@ -1,3 +1,6 @@
-# Original experiment archive — pending import
+# Original experiment archive
 
-This directory intentionally contains no reconstructed or fabricated original scripts. Recover the actual v0.36/v0.37 handoff archives from the notebook, then add sanitized code with SHA-256 manifests and exact dependencies. Do not treat the current research dashboard as the weight-editing engine.
+- [v0.36: Semantic Integration](v0.36/README.md)
+- [v0.37: sustained causal routing](v0.37/README_v0.37.md)
+
+These source scripts were recovered from user-provided handoff ZIPs. They retain their notebook workflow and dependencies; run v0.36 setup before v0.37. See [manifest](../reports/archive-manifest.json) for exact provenance. This is research code, not a standalone production editor.

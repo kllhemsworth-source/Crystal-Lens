@@ -6,9 +6,9 @@
 <div class="shell"><aside class="side"><div class="brand"><span class="mark" aria-hidden="true"></span>Crystal Lens</div><nav aria-label="Main navigation"><button data-page="overview" aria-pressed="true">Overview</button><button data-page="layers" aria-pressed="false">Layer explorer</button><button data-page="roadmap" aria-pressed="false">Roadmap</button><button data-page="report" aria-pressed="false">Report inspector</button></nav><small>Research preview<br>Local data · No inference</small></aside>
 <main><header class="top"><div><h1 id="page-title">Research overview</h1><p id="model">Qwen3.5-0.8B · NF4</p></div><div class="actions"><button id="reset">Reset</button><button id="export">Export JSON</button><button class="primary" id="import">Import report</button><input id="file" type="file" accept="application/json,.json" hidden></div></header>
 <div id="notice" class="notice" role="status"></div>
-<section id="overview" class="page"><div class="stats" id="stats"></div><div class="grid"><div class="panel"><h2>Experiment comparison</h2><div class="versionbar" id="versions"></div><div id="experiment"></div></div><div class="panel"><h2>Model topology</h2><p>24 layers · zero-based indices</p><div class="layers" id="topology"></div><div class="legend"><span><i class="dot" style="background:#e9b977"></i>L2 edit</span><span><i class="dot" style="background:#83eac7"></i>Routing region</span><span><i class="dot" style="background:#90aafa"></i>L23</span></div><p>Selected regions are research targets, not established architectural roles. Click a layer to inspect reported measurements.</p></div></div><p class="foot">Historical metrics have not been independently reproduced. No model weights or original optimization engine are bundled.</p></section>
+<section id="overview" class="page"><div class="stats" id="stats"></div><div class="grid"><div class="panel"><h2>Experiment comparison</h2><div class="versionbar" id="versions"></div><div id="experiment"></div></div><div class="panel"><h2>Model topology</h2><p>24 layers · zero-based indices</p><div class="layers" id="topology"></div><div class="legend"><span><i class="dot" style="background:#e9b977"></i>L2 edit</span><span><i class="dot" style="background:#83eac7"></i>Routing region</span><span><i class="dot" style="background:#90aafa"></i>L23</span></div><p>Selected regions are research targets, not established architectural roles. Click a layer to inspect reported measurements.</p></div></div><p class="foot">Original v0.36/v0.37 reports are archived in the repository; independent reproduction pending. No model weights are bundled.</p></section>
 <section id="layers" class="page" hidden><div class="panel"><h2>Causal signals</h2><p id="layer-metric"></p><div class="toolbar"><input type="search" id="filter" placeholder="Search layer or component" aria-label="Search layer or component"><select id="component" aria-label="Component filter"><option value="">All components</option><option>Residual</option><option>Attention</option><option>MLP</option></select><button id="clear-filter">Clear</button></div><div class="tablewrap"><table><thead><tr><th>Layer</th><th>Component</th><th>Δ log odds</th></tr></thead><tbody id="layer-body"></tbody></table></div><p id="layer-count"></p></div></section>
-<section id="roadmap" class="page" hidden><div class="panel"><h2>Release roadmap</h2><div class="road"><article><div class="status">Next · P0</div><h3>Recover original artifacts</h3><p>Archive the exact scripts and run manifests. Reproduce baseline and verify packed-weight rollback.</p></article><article><div class="status">Planned · P1</div><h3>Complete causal component scan</h3><p>Held-out, matched random and donor-specific controls; distinguish heads and gated output groups.</p></article><article><div class="status">Planned · P2</div><h3>Minimal semantic routing</h3><p>Test sparse interventions across novel questions, labels and synthetic entities.</p></article><article><div class="status">Planned · P3</div><h3>Persistent NF4 edits</h3><p>Validate discrete optimizer, locality, precision and rollback on GPU.</p></article><article><div class="status">Planned · P4</div><h3>Editing console</h3><p>Local execution, patch ledger, reproducibility controls and model editor.</p></article></div></div></section>
+<section id="roadmap" class="page" hidden><div class="panel"><h2>Release roadmap</h2><div class="road"><article><div class="status">Next · P0</div><h3>Reproduce recovered experiments</h3><p>Original v0.36/v0.37 scripts and JSON recovered. Reproduce baseline and verify packed-weight rollback.</p></article><article><div class="status">Planned · P1</div><h3>Complete causal component scan</h3><p>Held-out, matched random and donor-specific controls; distinguish heads and gated output groups.</p></article><article><div class="status">Planned · P2</div><h3>Minimal semantic routing</h3><p>Test sparse interventions across novel questions, labels and synthetic entities.</p></article><article><div class="status">Planned · P3</div><h3>Persistent NF4 edits</h3><p>Validate discrete optimizer, locality, precision and rollback on GPU.</p></article><article><div class="status">Planned · P4</div><h3>Editing console</h3><p>Local execution, patch ledger, reproducibility controls and model editor.</p></article></div></div></section>
 <section id="report" class="page" hidden><div class="panel"><h2>Current report</h2><p>Imported JSON is parsed locally. Unknown report schemas can be inspected and exported without inventing metrics.</p><pre id="raw"></pre></div></section>
 </main></div>
 <script type="application/json" id="embedded">
@@ -16,22 +16,173 @@
   "schemaVersion": 1,
   "title": "Crystal Lens historical results",
   "model": "Qwen3.5-0.8B · NF4",
-  "provenance": "Historical project conversation; original raw files pending recovery; not independently reproduced.",
+  "provenance": "v0.36 and v0.37 metrics checked against recovered original JSON reports; v0.20 and interim v0.38 are historical summaries. No independent GPU rerun.",
   "experiments": [
-    {"version":"v0.20","name":"Semantic propagation","status":"historical","metric":"QA exact answers","conditions":[{"name":"Baseline NF4","correct":29,"total":64},{"name":"Early L2 edit","correct":34,"total":64},{"name":"Combined edit","correct":33,"total":64},{"name":"L23 only","correct":31,"total":64},{"name":"Early + new L23","correct":33,"total":64}],"note":"98.4% L23 linear probe; isolation 124/128 after early edit vs 128/128 baseline. C/D symmetric test failed."},
-    {"version":"v0.36","name":"Semantic integration","status":"historical","metric":"Open-answer targets","conditions":[{"name":"Baseline","correct":0,"total":4},{"name":"L2 edit","correct":0,"total":4}],"note":"Late-layer causal signals measured using a forced category prefix, not free semantic generation."},
-    {"version":"v0.37","name":"Continuous causal routing","status":"historical","metric":"Snake mentions in open answers","conditions":[{"name":"Baseline","correct":0,"total":6},{"name":"L2 only","correct":0,"total":6},{"name":"A19 continuous","correct":0,"total":6},{"name":"R18–22 prefill only","correct":0,"total":6},{"name":"Joint continuous A/M","correct":4,"total":6},{"name":"R18–22 continuous","correct":5,"total":6},{"name":"R22 continuous","correct":5,"total":6},{"name":"L2 + joint continuous A/M","correct":5,"total":6},{"name":"Explicit prompt","correct":6,"total":6}],"note":"Bird control 7/8 bird mentions; donor mismatch specificity failure. Snake mentions are not factual correctness."},
-    {"version":"v0.38","name":"Component scan","status":"interim","metric":"Target responses (interim)","conditions":[{"name":"Baseline","correct":0,"total":4},{"name":"Joint A/M projection inputs","correct":3,"total":4},{"name":"Explicit prompt","correct":4,"total":4}],"note":"Controls 4/4 for baseline and joint patch; final ranking and held-out scan not verified."}
+    {
+      "version": "v0.20",
+      "name": "Semantic propagation",
+      "status": "historical",
+      "metric": "QA exact answers",
+      "conditions": [
+        {
+          "name": "Baseline NF4",
+          "correct": 29,
+          "total": 64
+        },
+        {
+          "name": "Early L2 edit",
+          "correct": 34,
+          "total": 64
+        },
+        {
+          "name": "Combined edit",
+          "correct": 33,
+          "total": 64
+        },
+        {
+          "name": "L23 only",
+          "correct": 31,
+          "total": 64
+        },
+        {
+          "name": "Early + new L23",
+          "correct": 33,
+          "total": 64
+        }
+      ],
+      "note": "98.4% L23 linear probe; isolation 124/128 after early edit vs 128/128 baseline. C/D symmetric test failed."
+    },
+    {
+      "version": "v0.36",
+      "name": "Semantic integration",
+      "status": "archive verified",
+      "metric": "Snake mentions on unhinted questions",
+      "conditions": [
+        {
+          "name": "Baseline",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "name": "L2 edit",
+          "correct": 0,
+          "total": 4
+        }
+      ],
+      "note": "4 unhinted questions exclude the two that explicitly mention snakes/reptiles. Late-layer causal signals use explicit-prompt donor forced category-prefix log odds."
+    },
+    {
+      "version": "v0.37",
+      "name": "Continuous causal routing",
+      "status": "archive verified",
+      "metric": "Snake mentions in open answers",
+      "conditions": [
+        {
+          "name": "Baseline",
+          "correct": 0,
+          "total": 6
+        },
+        {
+          "name": "L2 only",
+          "correct": 0,
+          "total": 6
+        },
+        {
+          "name": "A19 continuous",
+          "correct": 0,
+          "total": 6
+        },
+        {
+          "name": "R18–22 prefill only",
+          "correct": 0,
+          "total": 6
+        },
+        {
+          "name": "Joint continuous A/M",
+          "correct": 4,
+          "total": 6
+        },
+        {
+          "name": "R18–22 continuous",
+          "correct": 5,
+          "total": 6
+        },
+        {
+          "name": "R22 continuous",
+          "correct": 5,
+          "total": 6
+        },
+        {
+          "name": "L2 + joint continuous A/M",
+          "correct": 5,
+          "total": 6
+        },
+        {
+          "name": "Explicit prompt",
+          "correct": 6,
+          "total": 6
+        }
+      ],
+      "note": "6 unhinted questions (of 8); excludes questions mentioning snakes/reptiles. Bird control 7/8; donor mismatch specificity failure. Mentions are not factual correctness."
+    },
+    {
+      "version": "v0.38",
+      "name": "Component scan",
+      "status": "interim",
+      "metric": "Target responses (interim)",
+      "conditions": [
+        {
+          "name": "Baseline",
+          "correct": 0,
+          "total": 4
+        },
+        {
+          "name": "Joint A/M projection inputs",
+          "correct": 3,
+          "total": 4
+        },
+        {
+          "name": "Explicit prompt",
+          "correct": 4,
+          "total": 4
+        }
+      ],
+      "note": "Controls 4/4 for baseline and joint patch; final ranking and held-out scan not verified."
+    }
   ],
   "layerSignals": [
-    {"layer":18,"component":"Residual","delta":5.995},
-    {"layer":19,"component":"Residual","delta":9.035},
-    {"layer":22,"component":"Residual","delta":10.406},
-    {"layer":19,"component":"Attention","delta":3.406},
-    {"layer":23,"component":"MLP","delta":1.527},
-    {"layer":23,"component":"Attention","delta":-0.441}
+    {
+      "layer": 18,
+      "component": "Residual",
+      "delta": 5.995
+    },
+    {
+      "layer": 19,
+      "component": "Residual",
+      "delta": 9.035
+    },
+    {
+      "layer": 22,
+      "component": "Residual",
+      "delta": 10.406
+    },
+    {
+      "layer": 19,
+      "component": "Attention",
+      "delta": 3.406
+    },
+    {
+      "layer": 23,
+      "component": "MLP",
+      "delta": 1.527
+    },
+    {
+      "layer": 23,
+      "component": "Attention",
+      "delta": -0.441
+    }
   ],
-  "layerMetric":"v0.36 diagnostic change in forced-prefix log odds (selected reported sites only; missing sites unmeasured here)"
+  "layerMetric": "v0.36 diagnostic change in forced-prefix log odds (selected reported sites only; missing sites unmeasured here)"
 }
 </script><script>
 'use strict';
