@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "title": "Crystal Lens historical results",
+  "model": "Qwen3.5-0.8B · NF4",
+  "provenance": "Historical project conversation; original raw files pending recovery; not independently reproduced.",
+  "experiments": [
+    {"version":"v0.20","name":"Semantic propagation","status":"historical","metric":"QA exact answers","conditions":[{"name":"Baseline NF4","correct":29,"total":64},{"name":"Early L2 edit","correct":34,"total":64},{"name":"Combined edit","correct":33,"total":64},{"name":"L23 only","correct":31,"total":64},{"name":"Early + new L23","correct":33,"total":64}],"note":"98.4% L23 linear probe; isolation 124/128 after early edit vs 128/128 baseline. C/D symmetric test failed."},
+    {"version":"v0.36","name":"Semantic integration","status":"historical","metric":"Open-answer targets","conditions":[{"name":"Baseline","correct":0,"total":4},{"name":"L2 edit","correct":0,"total":4}],"note":"Late-layer causal signals measured using a forced category prefix, not free semantic generation."},
+    {"version":"v0.37","name":"Continuous causal routing","status":"historical","metric":"Snake mentions in open answers","conditions":[{"name":"Baseline","correct":0,"total":6},{"name":"L2 only","correct":0,"total":6},{"name":"A19 continuous","correct":0,"total":6},{"name":"R18–22 prefill only","correct":0,"total":6},{"name":"Joint continuous A/M","correct":4,"total":6},{"name":"R18–22 continuous","correct":5,"total":6},{"name":"R22 continuous","correct":5,"total":6},{"name":"L2 + joint continuous A/M","correct":5,"total":6},{"name":"Explicit prompt","correct":6,"total":6}],"note":"Bird control 7/8 bird mentions; donor mismatch specificity failure. Snake mentions are not factual correctness."},
+    {"version":"v0.38","name":"Component scan","status":"interim","metric":"Target responses (interim)","conditions":[{"name":"Baseline","correct":0,"total":4},{"name":"Joint A/M projection inputs","correct":3,"total":4},{"name":"Explicit prompt","correct":4,"total":4}],"note":"Controls 4/4 for baseline and joint patch; final ranking and held-out scan not verified."}
+  ],
+  "layerSignals": [
+    {"layer":18,"component":"Residual","delta":5.995},
+    {"layer":19,"component":"Residual","delta":9.035},
+    {"layer":22,"component":"Residual","delta":10.406},
+    {"layer":19,"component":"Attention","delta":3.406},
+    {"layer":23,"component":"MLP","delta":1.527},
+    {"layer":23,"component":"Attention","delta":-0.441}
+  ],
+  "layerMetric":"v0.36 diagnostic change in forced-prefix log odds (selected reported sites only; missing sites unmeasured here)"
+}
