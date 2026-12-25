@@ -45,4 +45,4 @@ See [experimental protocol](docs/PROTOCOL.md) and [handoff](docs/HANDOFF.md).
 
 ## License
 
-No license has been selected yet. Public visibility is not an open-source license. Third-party model weights are not distributed here; their own terms apply.
+Crystal Lens's original code and documentation in this repository are licensed under the [Apache License, Version 2.0](LICENSE) (SPDX: Apache-2.0). Third-party model weights, libraries, and other third-party materials are governed by their own licenses; model weights are not distributed here.
